@@ -1,0 +1,2299 @@
+{
+  "schemaVersion": 2,
+  "id": "builtin-m8s-d1-monk",
+  "meta": {
+    "name": "M8S — D1 武僧｜常規一運",
+    "encounterId": "aac-cruiserweight-m4-savage-m8s",
+    "strategy": "繁中 D1／常規一運，非 RR 改／武僧開場與爆發檢查",
+    "version": "0.1.0",
+    "description": "前半為機制提示，後半採 D1 常規小抄：魔光 MT > D1 > D3 > H1；二運右下。開場採龍踢先手、先陽後陰參考，只報爆發檢查，不是逐 GCD 輸出軸。0 秒為整場開怪，雙狼後王回場的參考為 4:08.5，後半可選取參考為 7:22.5；依自己的隊伍手動校時，不重置技能冷卻。不會判斷連線、王面向、團輔、冷卻或資源；以現場判定為準。時間基於現有 M8S 學者影片王軸，未經武僧實戰對秒。"
+  },
+  "encounter": {
+    "durationMs": 835000,
+    "countdownMs": 15000
+  },
+  "tracks": [
+    {
+      "id": "boss-mechanics",
+      "type": "encounter",
+      "name": "王機制時間錨（不播音）",
+      "enabledByDefault": false,
+      "events": [
+        {
+          "id": "m8s-boss-pursuit-1",
+          "name": "空間斬／Extraplanar Pursuit",
+          "phase": "P1 開場／風塔",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 14100
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-pursuit-1-reference",
+              "offsetMs": 0,
+              "text": "空間斬／Extraplanar Pursuit",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-fangs-1",
+          "name": "風牙／土牙",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 29500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-fangs-1-reference",
+              "offsetMs": 0,
+              "text": "風牙／土牙",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-reign-1",
+          "name": "雙狼連擊／Reign",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 40500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-reign-1-reference",
+              "offsetMs": 0,
+              "text": "雙狼連擊／Reign",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-pursuit-2",
+          "name": "空間斬／Extraplanar Pursuit",
+          "phase": "P1 開場／風塔",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 52500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-pursuit-2-reference",
+              "offsetMs": 0,
+              "text": "空間斬／Extraplanar Pursuit",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-decay",
+          "name": "千年風化／Millennial Decay",
+          "phase": "P1 開場／風塔",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 66500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-decay-reference",
+              "offsetMs": 0,
+              "text": "千年風化／Millennial Decay",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-aero-1",
+          "name": "Aero III：第一組風傷",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 77500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-aero-1-reference",
+              "offsetMs": 0,
+              "text": "Aero III：第一組風傷",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-wind-towers",
+          "name": "風塔／Prowling Gale",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 95500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-wind-towers-reference",
+              "offsetMs": 0,
+              "text": "風塔／Prowling Gale",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-tremors-1",
+          "name": "追蹤震動／Tracking Tremors：八連開始",
+          "phase": "P1 開場／風塔",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 102000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-tremors-1-reference",
+              "offsetMs": 0,
+              "text": "追蹤震動／Tracking Tremors：八連開始",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-pursuit-3",
+          "name": "空間斬／Extraplanar Pursuit",
+          "phase": "P1 開場／風塔",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 115000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-pursuit-3-reference",
+              "offsetMs": 0,
+              "text": "空間斬／Extraplanar Pursuit",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-divide-1",
+          "name": "Great Divide",
+          "phase": "P1 開場／風塔",
+          "category": "tankbuster",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 125000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-divide-1-reference",
+              "offsetMs": 0,
+              "text": "Great Divide",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-titanic",
+          "name": "Titanic Pursuit：石柱階段全體",
+          "phase": "P1 開場／風塔",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 145000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-titanic-reference",
+              "offsetMs": 0,
+              "text": "Titanic Pursuit：石柱階段全體",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-reign-2",
+          "name": "雙狼連擊／Reign",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 160500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-reign-2-reference",
+              "offsetMs": 0,
+              "text": "雙狼連擊／Reign",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-tactical-pack",
+          "name": "Tactical Pack：雙狼階段",
+          "phase": "P1 雙狼",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 181000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-tactical-pack-reference",
+              "offsetMs": 0,
+              "text": "Tactical Pack：雙狼階段",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-howling-havoc",
+          "name": "Howling Havoc：雙狼出場全體",
+          "phase": "P1 雙狼",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 189000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-howling-havoc-reference",
+              "offsetMs": 0,
+              "text": "Howling Havoc：雙狼出場全體",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-pack-1",
+          "name": "Pack Predation：第一輪",
+          "phase": "P1 雙狼",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 198000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-pack-1-reference",
+              "offsetMs": 0,
+              "text": "Pack Predation：第一輪",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-pack-2",
+          "name": "Pack Predation：第二輪",
+          "phase": "P1 雙狼",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 213000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-pack-2-reference",
+              "offsetMs": 0,
+              "text": "Pack Predation：第二輪",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-pack-3",
+          "name": "Pack Predation：第三輪",
+          "phase": "P1 雙狼",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 228000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-pack-3-reference",
+              "offsetMs": 0,
+              "text": "Pack Predation：第三輪",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-return",
+          "name": "王回場：按實際可選取時刻校時",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 248500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-return-reference",
+              "offsetMs": 0,
+              "text": "王回場：按實際可選取時刻校時",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-saber",
+          "name": "Ravenous Saber：連續揮刀",
+          "phase": "P1 回場／四刀",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 264000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-saber-reference",
+              "offsetMs": 0,
+              "text": "Ravenous Saber：連續揮刀",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-rage",
+          "name": "Terrestrial Rage",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 283000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-rage-reference",
+              "offsetMs": 0,
+              "text": "Terrestrial Rage",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-heavensearth-1",
+          "name": "Heavensearth：第一輪分攤／分散",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 291000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-heavensearth-1-reference",
+              "offsetMs": 0,
+              "text": "Heavensearth：第一輪分攤／分散",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-heavensearth-2",
+          "name": "Heavensearth：第二輪分攤／分散",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 299000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-heavensearth-2-reference",
+              "offsetMs": 0,
+              "text": "Heavensearth：第二輪分攤／分散",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-reign-3",
+          "name": "雙狼連擊／Reign",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 311000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-reign-3-reference",
+              "offsetMs": 0,
+              "text": "雙狼連擊／Reign",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-divide-2",
+          "name": "Great Divide",
+          "phase": "P1 回場／四刀",
+          "category": "tankbuster",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 328000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-divide-2-reference",
+              "offsetMs": 0,
+              "text": "Great Divide",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-moonlight",
+          "name": "Beckon Moonlight：四刀",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 342000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-moonlight-reference",
+              "offsetMs": 0,
+              "text": "Beckon Moonlight：四刀",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-moonlight-1",
+          "name": "四刀：第一輪分攤／分散",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 354000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-moonlight-1-reference",
+              "offsetMs": 0,
+              "text": "四刀：第一輪分攤／分散",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-moonlight-2",
+          "name": "四刀：第二輪分攤／分散",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 363000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-moonlight-2-reference",
+              "offsetMs": 0,
+              "text": "四刀：第二輪分攤／分散",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-fangs-2",
+          "name": "風牙／土牙",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 373000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-fangs-2-reference",
+              "offsetMs": 0,
+              "text": "風牙／土牙",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-tremors-2",
+          "name": "Tracking Tremors：八連開始",
+          "phase": "P1 回場／四刀",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 383000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-tremors-2-reference",
+              "offsetMs": 0,
+              "text": "Tracking Tremors：八連開始",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-pursuit-4",
+          "name": "空間斬／Extraplanar Pursuit",
+          "phase": "P1 回場／四刀",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 395000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-pursuit-4-reference",
+              "offsetMs": 0,
+              "text": "空間斬／Extraplanar Pursuit",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-transition",
+          "name": "前半壓至 1 HP：影片參考轉場點",
+          "phase": "轉場",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 396500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-transition-reference",
+              "offsetMs": 0,
+              "text": "前半壓至 1 HP：影片參考轉場點",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-p2-targetable",
+          "name": "後半可選取：按實際可選取時刻校時",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 442500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-p2-targetable-reference",
+              "offsetMs": 0,
+              "text": "後半可選取：按實際可選取時刻校時",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-quake-1",
+          "name": "Quake III：四四分攤",
+          "phase": "P2 五平台",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 455500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-quake-1-reference",
+              "offsetMs": 0,
+              "text": "Quake III：四四分攤",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-ray-1",
+          "name": "Ultraviolent Ray：藍標一",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 467500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-ray-1-reference",
+              "offsetMs": 0,
+              "text": "Ultraviolent Ray：藍標一",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-twinbite-1",
+          "name": "Twinbite：雙坦死刑",
+          "phase": "P2 五平台",
+          "category": "tankbuster",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 480000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-twinbite-1-reference",
+              "offsetMs": 0,
+              "text": "Twinbite：雙坦死刑",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-hero-1",
+          "name": "Hero's Blow：半場刀",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 490000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-hero-1-reference",
+              "offsetMs": 0,
+              "text": "Hero's Blow：半場刀",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-ray-2",
+          "name": "Ultraviolent Ray：藍標二",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 501500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-ray-2-reference",
+              "offsetMs": 0,
+              "text": "Ultraviolent Ray：藍標二",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-quake-2",
+          "name": "Quake III：四四分攤",
+          "phase": "P2 五平台",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 512000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-quake-2-reference",
+              "offsetMs": 0,
+              "text": "Quake III：四四分攤",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-mooncleaver",
+          "name": "Mooncleaver：平台破壞",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 526500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-mooncleaver-reference",
+              "offsetMs": 0,
+              "text": "Mooncleaver：平台破壞",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-purge",
+          "name": "風震魔印：分攤／大圈傷害判定",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 537000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-purge-reference",
+              "offsetMs": 0,
+              "text": "風震魔印：分攤／大圈傷害判定",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-p2-towers",
+          "name": "Prowling Gale：踩塔判定",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 551000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-p2-towers-reference",
+              "offsetMs": 0,
+              "text": "Prowling Gale：踩塔判定",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-twofold",
+          "name": "Twofold Tempest：第一組傷害（後續逐組判定）",
+          "phase": "P2 雙重暴風／迴轉",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 567000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-twofold-reference",
+              "offsetMs": 0,
+              "text": "Twofold Tempest：第一組傷害（後續逐組判定）",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-circuit",
+          "name": "Champion's Circuit：第一輪扇形判定",
+          "phase": "P2 雙重暴風／迴轉",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 607000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-circuit-reference",
+              "offsetMs": 0,
+              "text": "Champion's Circuit：第一輪扇形判定",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-quake-3",
+          "name": "Quake III：四四分攤",
+          "phase": "P2 雙重暴風／迴轉",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 635000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-quake-3-reference",
+              "offsetMs": 0,
+              "text": "Quake III：四四分攤",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-ray-3",
+          "name": "Ultraviolent Ray：藍標三",
+          "phase": "P2 雙重暴風／迴轉",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 649500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-ray-3-reference",
+              "offsetMs": 0,
+              "text": "Ultraviolent Ray：藍標三",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-twinbite-2",
+          "name": "Twinbite：雙坦死刑",
+          "phase": "P2 雙重暴風／迴轉",
+          "category": "tankbuster",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 660000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-twinbite-2-reference",
+              "offsetMs": 0,
+              "text": "Twinbite：雙坦死刑",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-lone-wolf",
+          "name": "Lone Wolf's Lament：孤狼",
+          "phase": "P2 孤狼",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 678000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-lone-wolf-reference",
+              "offsetMs": 0,
+              "text": "Lone Wolf's Lament：孤狼",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-lone-wolf-towers",
+          "name": "Prowling Gale：孤狼踩塔",
+          "phase": "P2 孤狼",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 700000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-lone-wolf-towers-reference",
+              "offsetMs": 0,
+              "text": "Prowling Gale：孤狼踩塔",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-hero-2",
+          "name": "Hero's Blow：半場刀",
+          "phase": "P2 孤狼",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 710000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-hero-2-reference",
+              "offsetMs": 0,
+              "text": "Hero's Blow：半場刀",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-ray-4",
+          "name": "Ultraviolent Ray：藍標四",
+          "phase": "P2 孤狼",
+          "category": "mechanic",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 721500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-ray-4-reference",
+              "offsetMs": 0,
+              "text": "Ultraviolent Ray：藍標四",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-howling-1",
+          "name": "Howling Eight：第 1 輪八連",
+          "phase": "P2 五輪八連",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 734000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-howling-1-reference",
+              "offsetMs": 0,
+              "text": "Howling Eight：第 1 輪八連",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-howling-2",
+          "name": "Howling Eight：第 2 輪八連",
+          "phase": "P2 五輪八連",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 753000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-howling-2-reference",
+              "offsetMs": 0,
+              "text": "Howling Eight：第 2 輪八連",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-howling-3",
+          "name": "Howling Eight：第 3 輪八連",
+          "phase": "P2 五輪八連",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 773000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-howling-3-reference",
+              "offsetMs": 0,
+              "text": "Howling Eight：第 3 輪八連",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-howling-4",
+          "name": "Howling Eight：第 4 輪八連",
+          "phase": "P2 五輪八連",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 793000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-howling-4-reference",
+              "offsetMs": 0,
+              "text": "Howling Eight：第 4 輪八連",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-howling-5",
+          "name": "Howling Eight：第 5 輪八連",
+          "phase": "P2 五輪八連",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 813000
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-howling-5-reference",
+              "offsetMs": 0,
+              "text": "Howling Eight：第 5 輪八連",
+              "enabled": false
+            }
+          ]
+        },
+        {
+          "id": "m8s-boss-enrage",
+          "name": "Starcleaver：狂暴讀條開始（影片未出現傷害）",
+          "phase": "P2 五輪八連",
+          "category": "raidwide",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 825500
+          },
+          "cues": [
+            {
+              "id": "m8s-boss-enrage-reference",
+              "offsetMs": 0,
+              "text": "Starcleaver：狂暴讀條開始（影片未出現傷害）",
+              "enabled": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1-standard",
+      "type": "role",
+      "name": "D1 常規跑位",
+      "target": {
+        "positions": [
+          "D1"
+        ],
+        "jobs": [
+          "MNK"
+        ]
+      },
+      "enabledByDefault": true,
+      "events": [
+        {
+          "id": "m8s-d1-mnk-p1-raidwide",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-pursuit-1"
+          },
+          "name": "全體傷害",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p1-raidwide-voice",
+              "offsetMs": -3500,
+              "text": "全體傷害",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p1-fangs",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-fangs-1"
+          },
+          "name": "看風土，走安全邊",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p1-fangs-voice",
+              "offsetMs": -4500,
+              "text": "看風土，走安全邊",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p1-reign",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-reign-1"
+          },
+          "name": "雙狼連擊，看分攤散開",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p1-reign-voice",
+              "offsetMs": -4000,
+              "text": "雙狼連擊，看分攤散開",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-decay",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-decay"
+          },
+          "name": "千年風化，看風圈",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-decay-voice",
+              "offsetMs": -4500,
+              "text": "千年風化，看風圈",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-wind-tower",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-wind-towers"
+          },
+          "name": "風塔，照分配踩塔",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-wind-tower-voice",
+              "offsetMs": -3500,
+              "text": "風塔，照分配踩塔",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-tremors",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-tremors-1"
+          },
+          "name": "八連，留在集合點",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-tremors-voice",
+              "offsetMs": -3000,
+              "text": "八連，留在集合點",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-stone",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-titanic"
+          },
+          "name": "石柱階段，全體傷害",
+          "phase": "P1 開場／風塔",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-stone-voice",
+              "offsetMs": -3500,
+              "text": "石柱階段，全體傷害",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-adds",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-tactical-pack"
+          },
+          "name": "雙狼階段，確認負責目標",
+          "phase": "P1 雙狼",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-adds-voice",
+              "offsetMs": -3000,
+              "text": "雙狼階段，確認負責目標",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-adds-1",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-pack-1"
+          },
+          "name": "雙狼第一輪，看分配",
+          "phase": "P1 雙狼",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-adds-1-voice",
+              "offsetMs": -5000,
+              "text": "雙狼第一輪，看分配",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-adds-2",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-pack-2"
+          },
+          "name": "雙狼第二輪",
+          "phase": "P1 雙狼",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-adds-2-voice",
+              "offsetMs": -5000,
+              "text": "雙狼第二輪",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-adds-3",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-pack-3"
+          },
+          "name": "雙狼第三輪",
+          "phase": "P1 雙狼",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-adds-3-voice",
+              "offsetMs": -5000,
+              "text": "雙狼第三輪",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-return",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-return"
+          },
+          "name": "王可選了再校時",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-return-voice",
+              "offsetMs": 0,
+              "text": "王可選了再校時",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-saber",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-saber"
+          },
+          "name": "連續揮刀，全體傷害",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-saber-voice",
+              "offsetMs": -3500,
+              "text": "連續揮刀，全體傷害",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-rage",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-rage"
+          },
+          "name": "看地板，準備分攤散開",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-rage-voice",
+              "offsetMs": -4000,
+              "text": "看地板，準備分攤散開",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-earth-1",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-heavensearth-1"
+          },
+          "name": "第一輪，照分攤散開",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-earth-1-voice",
+              "offsetMs": -3500,
+              "text": "第一輪，照分攤散開",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-earth-2",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-heavensearth-2"
+          },
+          "name": "第二輪，看判定",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-earth-2-voice",
+              "offsetMs": -3300,
+              "text": "第二輪，看判定",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-moonlight",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-moonlight"
+          },
+          "name": "四刀，看順序",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-moonlight-voice",
+              "offsetMs": -4000,
+              "text": "四刀，看順序",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-moonlight-1",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-moonlight-1"
+          },
+          "name": "四刀第一輪",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-moonlight-1-voice",
+              "offsetMs": -3500,
+              "text": "四刀第一輪",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-moonlight-2",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-moonlight-2"
+          },
+          "name": "四刀第二輪",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-moonlight-2-voice",
+              "offsetMs": -3500,
+              "text": "四刀第二輪",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-fangs-2",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-fangs-2"
+          },
+          "name": "風土，看安全邊",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-fangs-2-voice",
+              "offsetMs": -3500,
+              "text": "風土，看安全邊",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-tremors-2",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-tremors-2"
+          },
+          "name": "八連，留在集合點",
+          "phase": "P1 回場／四刀",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-tremors-2-voice",
+              "offsetMs": -3000,
+              "text": "八連，留在集合點",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-transition",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-transition"
+          },
+          "name": "等王可選，再校後半",
+          "phase": "轉場",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-transition-voice",
+              "offsetMs": 2000,
+              "text": "等王可選，再校後半",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-start",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-p2-targetable"
+          },
+          "name": "後半，王可選再校時",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-start-voice",
+              "offsetMs": 0,
+              "text": "後半，王可選再校時",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-quake-1",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-quake-1"
+          },
+          "name": "左四四分攤",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-quake-1-voice",
+              "offsetMs": -4200,
+              "text": "左四四分攤",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-ray-1",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-ray-1"
+          },
+          "name": "左魔光，主坦、一近、三遠、一補",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-ray-1-voice",
+              "offsetMs": -5000,
+              "text": "左魔光，主坦、一近、三遠、一補",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-back-c",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-ray-1"
+          },
+          "name": "砲完回 C",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-back-c-voice",
+              "offsetMs": 4200,
+              "text": "砲完回 C",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-hero-1",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-hero-1"
+          },
+          "name": "半場刀，看鋼鐵月環",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-hero-1-voice",
+              "offsetMs": -4500,
+              "text": "半場刀，看鋼鐵月環",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-ray-2",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-ray-2"
+          },
+          "name": "左魔光，看身後砲",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-ray-2-voice",
+              "offsetMs": -4300,
+              "text": "左魔光，看身後砲",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-quake-2",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-quake-2"
+          },
+          "name": "左四四，判定後回 C",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-quake-2-voice",
+              "offsetMs": -4000,
+              "text": "左四四，判定後回 C",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-moon",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-mooncleaver"
+          },
+          "name": "一閃讀條，再去左上",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-moon-voice",
+              "offsetMs": -5000,
+              "text": "一閃讀條，再去左上",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-purge",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-purge"
+          },
+          "name": "看點名坦，去同側分攤",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-purge-voice",
+              "offsetMs": -5300,
+              "text": "看點名坦，去同側分攤",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-tower",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-p2-towers"
+          },
+          "name": "回左上，跟 D 三踩塔",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-tower-voice",
+              "offsetMs": -4200,
+              "text": "回左上，跟 D 三踩塔",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-tether-pre",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-p2-towers"
+          },
+          "name": "塔完左下，坦收線再回左上",
+          "phase": "P2 五平台",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-tether-pre-voice",
+              "offsetMs": 3300,
+              "text": "塔完左下，坦收線再回左上",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-tether-branch",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-twofold"
+          },
+          "name": "左先二接四引；右先一引三接",
+          "phase": "P2 雙重暴風／迴轉",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-tether-branch-voice",
+              "offsetMs": -6500,
+              "text": "左先二接四引；右先一引三接",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-tether-pass",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-twofold"
+          },
+          "name": "接完再送，左找 D 二，右找主坦",
+          "phase": "P2 雙重暴風／迴轉",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-tether-pass-voice",
+              "offsetMs": -9000,
+              "text": "接完再送，左找 D 二，右找主坦",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-circuit",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-circuit"
+          },
+          "name": "回 C，迴天看起手和轉向",
+          "phase": "P2 雙重暴風／迴轉",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-circuit-voice",
+              "offsetMs": -6300,
+              "text": "回 C，迴天看起手和轉向",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-circuit-safe",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-circuit"
+          },
+          "name": "每下看身後砲",
+          "phase": "P2 雙重暴風／迴轉",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-circuit-safe-voice",
+              "offsetMs": 3000,
+              "text": "每下看身後砲",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-quake-3",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-quake-3"
+          },
+          "name": "左四四分攤",
+          "phase": "P2 雙重暴風／迴轉",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-quake-3-voice",
+              "offsetMs": -4200,
+              "text": "左四四分攤",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-ray-3",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-ray-3"
+          },
+          "name": "左魔光，砲完回 C 避死刑",
+          "phase": "P2 雙重暴風／迴轉",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-ray-3-voice",
+              "offsetMs": -4400,
+              "text": "左魔光，砲完回 C 避死刑",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-lone",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-lone-wolf"
+          },
+          "name": "二運右下等線，藍遠綠近",
+          "phase": "P2 孤狼",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-lone-voice",
+              "offsetMs": -3200,
+              "text": "二運右下等線，藍遠綠近",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-lone-tower",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-lone-wolf-towers"
+          },
+          "name": "找對應塔",
+          "phase": "P2 孤狼",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-lone-tower-voice",
+              "offsetMs": -4200,
+              "text": "找對應塔",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-hero-2",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-hero-2"
+          },
+          "name": "半場刀，看鋼鐵月環",
+          "phase": "P2 孤狼",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-hero-2-voice",
+              "offsetMs": -4200,
+              "text": "半場刀，看鋼鐵月環",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-ray-4",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-ray-4"
+          },
+          "name": "裝置恢復再按王面向，左組魔光",
+          "phase": "P2 孤狼",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-ray-4-voice",
+              "offsetMs": -5000,
+              "text": "裝置恢復再按王面向，左組魔光",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-eight-1",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-howling-1"
+          },
+          "name": "第一輪分攤，吃完八下，等一閃再走",
+          "phase": "P2 五輪八連",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-eight-1-voice",
+              "offsetMs": -5000,
+              "text": "第一輪分攤，吃完八下，等一閃再走",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-eight-2",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-howling-2"
+          },
+          "name": "第二輪，見塔再順時針換島",
+          "phase": "P2 五輪八連",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-eight-2-voice",
+              "offsetMs": -4800,
+              "text": "第二輪，見塔再順時針換島",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-eight-3",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-howling-3"
+          },
+          "name": "第三輪，見塔再走",
+          "phase": "P2 五輪八連",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-eight-3-voice",
+              "offsetMs": -4600,
+              "text": "第三輪，見塔再走",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-eight-4",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-howling-4"
+          },
+          "name": "第四輪，見塔再走",
+          "phase": "P2 五輪八連",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-eight-4-voice",
+              "offsetMs": -4600,
+              "text": "第四輪，見塔再走",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-eight-5",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-howling-5"
+          },
+          "name": "第五輪，集合分攤",
+          "phase": "P2 五輪八連",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-eight-5-voice",
+              "offsetMs": -4600,
+              "text": "第五輪，集合分攤",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-enrage",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-enrage"
+          },
+          "name": "準備狂暴，打到最後",
+          "phase": "P2 五輪八連",
+          "category": "mechanic",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-enrage-voice",
+              "offsetMs": -3500,
+              "text": "準備狂暴，打到最後",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d1-monk",
+      "type": "job",
+      "name": "武僧開場與爆發檢查",
+      "target": {
+        "positions": [
+          "D1"
+        ],
+        "jobs": [
+          "MNK"
+        ]
+      },
+      "enabledByDefault": true,
+      "events": [
+        {
+          "id": "m8s-d1-mnk-prep",
+          "timing": {
+            "kind": "absolute",
+            "atMs": -9000
+          },
+          "name": "開場前，存滿鬥氣",
+          "phase": "P1 開場",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-prep-voice",
+              "offsetMs": 0,
+              "text": "開場前，存滿鬥氣",
+              "priority": "normal",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-form",
+          "timing": {
+            "kind": "absolute",
+            "atMs": -4500
+          },
+          "name": "預備型態，等開怪",
+          "phase": "P1 開場",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-form-voice",
+              "offsetMs": 0,
+              "text": "預備型態，等開怪",
+              "priority": "normal",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-pull",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 0
+          },
+          "name": "開打，龍踢起手",
+          "phase": "P1 開場",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-pull-voice",
+              "offsetMs": 0,
+              "text": "開打，龍踢起手",
+              "priority": "normal",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-opener",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 5800
+          },
+          "name": "按團輔開爆發，先陽後陰",
+          "phase": "P1 開場",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-opener-voice",
+              "offsetMs": 0,
+              "text": "按團輔開爆發，先陽後陰",
+              "priority": "normal",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-odd",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 59200
+          },
+          "name": "一分鐘，紅蓮看冷卻",
+          "phase": "P1 開場",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-odd-voice",
+              "offsetMs": 0,
+              "text": "一分鐘，紅蓮看冷卻",
+              "priority": "normal",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-even",
+          "timing": {
+            "kind": "absolute",
+            "atMs": 119000
+          },
+          "name": "兩分鐘，團輔對齊",
+          "phase": "P1 開場",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-even-voice",
+              "offsetMs": 0,
+              "text": "兩分鐘，團輔對齊",
+              "priority": "normal",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-adds-check",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-howling-havoc"
+          },
+          "name": "雙狼，爆發看隊伍分配",
+          "phase": "P1 雙狼",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-adds-check-voice",
+              "offsetMs": -4500,
+              "text": "雙狼，爆發看隊伍分配",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-return-check",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-return"
+          },
+          "name": "確認資源和冷卻，再開爆發",
+          "phase": "P1 回場／四刀",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-return-check-voice",
+              "offsetMs": 5000,
+              "text": "確認資源和冷卻，再開爆發",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-form-transition",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-transition"
+          },
+          "name": "空窗可補鬥氣，回場前準備型態",
+          "phase": "轉場",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-form-transition-voice",
+              "offsetMs": 10000,
+              "text": "空窗可補鬥氣，回場前準備型態",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-reopen",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-p2-targetable"
+          },
+          "name": "按團輔和冷卻起爆發",
+          "phase": "P2 五平台",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-reopen-voice",
+              "offsetMs": 5200,
+              "text": "按團輔和冷卻起爆發",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-even",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-quake-2"
+          },
+          "name": "分攤完，有窗口再開爆發",
+          "phase": "P2 五平台",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-even-voice",
+              "offsetMs": 5000,
+              "text": "分攤完，有窗口再開爆發",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-tower-earth",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-p2-towers"
+          },
+          "name": "照團隊安排，檢查開紋",
+          "phase": "P2 五平台",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-tower-earth-voice",
+              "offsetMs": -8500,
+              "text": "照團隊安排，檢查開紋",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        },
+        {
+          "id": "m8s-d1-mnk-p2-lone-earth",
+          "timing": {
+            "kind": "mechanic",
+            "sourceTrackId": "boss-mechanics",
+            "sourceEventId": "m8s-boss-lone-wolf"
+          },
+          "name": "遠近線，檢查開紋",
+          "phase": "P2 孤狼",
+          "category": "job",
+          "cues": [
+            {
+              "id": "m8s-d1-mnk-p2-lone-earth-voice",
+              "offsetMs": -8200,
+              "text": "遠近線，檢查開紋",
+              "priority": "high",
+              "enabled": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
