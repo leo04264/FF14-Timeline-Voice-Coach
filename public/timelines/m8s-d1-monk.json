@@ -5,7 +5,7 @@
     "name": "M8S — D1 武僧｜常規一運",
     "encounterId": "aac-cruiserweight-m4-savage-m8s",
     "strategy": "繁中 D1／常規一運，非 RR 改／武僧開場與爆發檢查",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "前半為機制提示，後半採 D1 常規小抄：魔光 MT > D1 > D3 > H1；二運右下。開場採龍踢先手、先陽後陰參考，只報爆發檢查，不是逐 GCD 輸出軸。0 秒為整場開怪，雙狼後王回場的參考為 4:08.5，後半可選取參考為 7:22.5；依自己的隊伍手動校時，不重置技能冷卻。不會判斷連線、王面向、團輔、冷卻或資源；以現場判定為準。時間基於現有 M8S 學者影片王軸，未經武僧實戰對秒。"
   },
   "encounter": {
@@ -1710,34 +1710,14 @@
             "sourceTrackId": "boss-mechanics",
             "sourceEventId": "m8s-boss-twofold"
           },
-          "name": "左先二接四引；右先一引三接",
+          "name": "左先二接四引，送 D 二；右先一引三接，送主坦。",
           "phase": "P2 雙重暴風／迴轉",
           "category": "mechanic",
           "cues": [
             {
               "id": "m8s-d1-mnk-p2-tether-branch-voice",
               "offsetMs": -6500,
-              "text": "左先二接四引；右先一引三接",
-              "priority": "high",
-              "enabled": true
-            }
-          ]
-        },
-        {
-          "id": "m8s-d1-mnk-p2-tether-pass",
-          "timing": {
-            "kind": "mechanic",
-            "sourceTrackId": "boss-mechanics",
-            "sourceEventId": "m8s-boss-twofold"
-          },
-          "name": "接完再送，左找 D 二，右找主坦",
-          "phase": "P2 雙重暴風／迴轉",
-          "category": "mechanic",
-          "cues": [
-            {
-              "id": "m8s-d1-mnk-p2-tether-pass-voice",
-              "offsetMs": -9000,
-              "text": "接完再送，左找 D 二，右找主坦",
+              "text": "左先二接四引，送 D 二；右先一引三接，送主坦。",
               "priority": "high",
               "enabled": true
             }
@@ -2119,16 +2099,16 @@
           "id": "m8s-d1-mnk-odd",
           "timing": {
             "kind": "absolute",
-            "atMs": 59200
+            "atMs": 57500
           },
-          "name": "一分鐘，紅蓮看冷卻",
+          "name": "紅蓮快好",
           "phase": "P1 開場",
           "category": "job",
           "cues": [
             {
               "id": "m8s-d1-mnk-odd-voice",
               "offsetMs": 0,
-              "text": "一分鐘，紅蓮看冷卻",
+              "text": "紅蓮快好",
               "priority": "normal",
               "enabled": true
             }

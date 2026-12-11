@@ -16,7 +16,7 @@ const planFor = (player = profile, selected = ['d1-standard', 'd1-monk']) =>
   buildPlaybackPlan({
     timeline, profile: player, enabledTrackIds: selected,
     countdownMs: timeline.encounter.countdownMs, audio: DEFAULT_SETTINGS.audio,
-    collisionWindowMs: 2_000, maxLateMs: DEFAULT_SETTINGS.maxLateMs,
+    collisionWindowMs: 3_000, maxLateMs: DEFAULT_SETTINGS.maxLateMs,
     sessionOffsetMs: 0, speechSupported: true,
   });
 
@@ -36,17 +36,22 @@ describe('M8S D1 武僧內建軸', () => {
     }
   });
 
-  it('兩軌一起起跑，不需要開王機制軌，也沒有 2 秒內的聲音碰撞', () => {
+  it('兩軌一起起跑，不需要開王機制軌，也沒有 3 秒內的聲音碰撞', () => {
     const plan = planFor();
     expect(plan.canStart).toBe(true);
     expect(plan.errors).toEqual([]);
-    expect(plan.cues).toHaveLength(62);
+    expect(plan.cues).toHaveLength(61);
     expect(plan.warnings.map(w => w.code)).not.toContain('plan.collisions');
     expect(plan.cues[0]?.triggerMs).toBe(-9_000);
     expect(plan.cues.find(c => c.eventId === 'm8s-d1-mnk-return')?.triggerMs).toBe(248_500);
     expect(plan.cues.find(c => c.eventId === 'm8s-d1-mnk-p2-start')?.triggerMs).toBe(442_500);
-    expect(plan.cues.find(c => c.eventId === 'm8s-d1-mnk-p2-tether-branch')?.text)
-      .toBe('左先二接四引；右先一引三接');
+    const cue = (id: string) => plan.cues.find(c => c.eventId === 'm8s-d1-mnk-' + id);
+    expect(cue('odd')).toMatchObject({ triggerMs: 57_500, text: '紅蓮快好' });
+    expect(cue('decay')?.triggerMs).toBe(62_000);
+    expect(cue('p2-tether-branch')).toMatchObject({
+      triggerMs: 560_500, text: '左先二接四引，送 D 二；右先一引三接，送主坦。',
+    });
+    expect(cue('p2-tether-pass')).toBeUndefined();
     expect(planFor(profile, ['boss-mechanics', 'd1-standard', 'd1-monk']).cues).toEqual(plan.cues);
   });
 
